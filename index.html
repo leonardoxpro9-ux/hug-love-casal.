@@ -1,121 +1,282 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="theme-color" content="#100d18">
   <meta name="description" content="HUG LOVE Casal — um espaço privado para compartilhar momentos especiais.">
-
   <title>HUG LOVE Casal ❤️</title>
-
-  <link rel="stylesheet" href="style.css">
   <link rel="manifest" href="manifest.json">
-  <script src="app.js" defer></script>
-</head>
 
+  <style>
+    :root {
+      --bg: #100d18;
+      --surface: #1d1828;
+      --surface-light: #292137;
+      --primary: #d77bbd;
+      --secondary: #9b75d5;
+      --accent: #f3b6dd;
+      --text: #fffaff;
+      --muted: #b9aec4;
+      --border: rgba(224, 158, 218, .22);
+      --radius: 22px;
+      --shadow: 0 12px 35px rgba(0, 0, 0, .3);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      min-height: 100vh;
+      padding-bottom: 92px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(ellipse at 50% 0%, #382044 0%, transparent 48%), var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(16, 13, 24, .92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo { font-size: 22px; font-weight: 800; letter-spacing: 2px; }
+    .logo span { color: var(--primary); }
+
+    .status {
+      color: var(--accent);
+      background: rgba(215, 123, 189, .14);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    main { width: min(100% - 28px, 600px); margin: 22px auto; }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: appear .28s ease both; }
+
+    .welcome {
+      position: relative;
+      overflow: hidden;
+      padding: 28px 22px;
+      border-radius: 26px;
+      background: radial-gradient(circle at 100% 0%, #ad67ad 0%, transparent 42%),
+                  linear-gradient(135deg, #492852, #292044 65%, #1d1930);
+      border: 1px solid rgba(241, 175, 226, .28);
+      box-shadow: var(--shadow);
+    }
+
+    .welcome::after {
+      content: "♥";
+      position: absolute;
+      right: 16px;
+      bottom: -42px;
+      font-size: 140px;
+      color: rgba(255, 255, 255, .05);
+      pointer-events: none;
+    }
+
+    .welcome small { color: #f4c7e6; font-size: 11px; font-weight: 700; letter-spacing: 2px; }
+    h1 { font-size: 28px; line-height: 1.2; margin: 12px 0; }
+    .welcome p { color: #e5d7ec; font-size: 14px; }
+
+    .quick-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; position: relative; z-index: 2; }
+
+    button { font: inherit; cursor: pointer; }
+
+    .btn-primary, .btn-secondary, .btn-heart {
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      border: none;
+    }
+
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #140b1d; }
+    .btn-secondary { background: rgba(255, 255, 255, .1); color: var(--text); border: 1px solid var(--border); }
+    .btn-heart { background: linear-gradient(135deg, #ff5e99, var(--primary)); color: #fff; box-shadow: 0 6px 20px rgba(255, 94, 153, .35); }
+
+    .section-title { margin: 24px 0 14px; font-size: 19px; font-weight: 700; }
+
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+
+    .feature {
+      background: linear-gradient(145deg, rgba(42, 32, 54, .98), rgba(26, 22, 37, .98));
+      border: 1px solid var(--border);
+      padding: 18px 14px;
+      border-radius: var(--radius);
+      cursor: pointer;
+    }
+
+    .feature:active { transform: scale(.98); border-color: var(--primary); }
+    .feature .emoji { font-size: 26px; margin-bottom: 8px; }
+    .feature h3 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+    .feature p { color: var(--muted); font-size: 12px; }
+
+    .card-box {
+      background: linear-gradient(155deg, rgba(39, 30, 52, .98), rgba(24, 19, 34, .98));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 20px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-box h2 { font-size: 20px; margin-bottom: 6px; }
+    .muted-text { color: var(--muted); font-size: 13px; }
+
+    .notice, .info-box, .zodiac-detail {
+      margin-top: 16px;
+      padding: 15px;
+      background: rgba(155, 117, 213, .12);
+      border: 1px solid rgba(155, 117, 213, .28);
+      border-radius: 18px;
+      color: #e6d9f2;
+      font-size: 13px;
+    }
+
+    /* CHAT */
+    .heart-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .badge { background: rgba(255, 255, 255, .08); border: 1px solid var(--border); color: var(--accent); padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .emoji-picker { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .emoji-btn { background: var(--surface-light); border: 1px solid var(--border); border-radius: 12px; padding: 8px 11px; font-size: 18px; color: var(--text); }
+    .chat-feed { margin-top: 14px; max-height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .msg-item { background: rgba(255, 255, 255, .06); border: 1px solid var(--border); border-radius: 16px; padding: 11px 14px; }
+    .msg-item strong { display: block; font-size: 12px; color: var(--accent); margin-bottom: 2px; }
+    .chat-form { display: flex; gap: 8px; margin-top: 14px; }
+    .chat-form input, .text-input {
+      width: 100%; background: #14101e; color: var(--text);
+      border: 1px solid var(--border); border-radius: 14px; padding: 11px 14px; font-size: 14px;
+    }
+
+    /* SIGNOS */
+    .zodiac-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+    .month-card {
+      background: var(--surface-light); border: 1px solid var(--border);
+      border-radius: 16px; padding: 12px 10px; text-align: center; color: var(--text);
+    }
+    .month-card.active { border-color: var(--primary); background: rgba(215, 123, 189, .22); }
+    .month-card .z-symbol { display: block; font-size: 22px; margin-bottom: 3px; }
+    .month-card strong { display: block; font-size: 13px; }
+    .month-card small { color: var(--muted); font-size: 11px; }
+
+    /* PERFIL, COROA E AROS */
+    .profile-preview {
+      display: flex; align-items: center; gap: 16px; margin: 16px 0;
+      padding: 16px; border-radius: 20px; background: rgba(255, 255, 255, .05); border: 1px solid var(--border);
+    }
+    .avatar-frame {
+      position: relative; width: 76px; height: 76px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(145deg, #3b264d, #1e162b); flex-shrink: 0; z-index: 1;
+    }
+    .avatar-crown { position: absolute; top: -16px; left: 50%; transform: translateX(-50%); font-size: 24px; }
+    .avatar-initials { font-size: 22px; font-weight: 800; color: var(--accent); }
+
+    .ring-glow { border: 3px solid var(--accent); box-shadow: 0 0 18px var(--primary); }
+    .ring-fire::before {
+      content: ""; position: absolute; inset: -5px; border-radius: 50%;
+      background: conic-gradient(#ff3b30, #ff9500, #ffd60a, #ff453a, #ff3b30);
+      animation: spinRing 2.4s linear infinite; z-index: -1;
+    }
+    .ring-lion::before {
+      content: ""; position: absolute; inset: -6px; border-radius: 50%;
+      background: repeating-conic-gradient(from 0deg, #f5b041 0deg 15deg, #b9671c 15deg 30deg);
+      animation: spinRing 6s linear infinite; z-index: -1;
+    }
+
+    .field-label { display: block; margin: 14px 0 7px; font-size: 12px; font-weight: 700; color: var(--accent); }
+    .option-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip-btn { background: var(--surface-light); color: var(--text); border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px; font-size: 12px; font-weight: 600; }
+    .chip-btn.active { border-color: var(--primary); background: rgba(215, 123, 189, .26); }
+    #saveProfileBtn { margin-top: 18px; width: 100%; }
+
+    /* BARRA INFERIOR FIXA */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      background: rgba(18, 14, 28, .96); backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border); padding: 8px 4px 12px;
+    }
+    .nav-btn { background: transparent; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .nav-btn span { font-size: 18px; }
+    .nav-btn small { font-size: 10px; font-weight: 700; }
+    .nav-btn.active { color: var(--accent); }
+
+    @keyframes appear { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes spinRing { to { transform: rotate(360deg); } }
+  </style>
+</head>
 <body>
 
   <header>
     <div class="logo">HUG <span>LOVE</span></div>
-
-    <button
-      class="status"
-      id="themeToggle"
-      type="button"
-      aria-pressed="false"
-    >
-      🎨 Personalizar
-    </button>
+    <button class="status" id="themeToggle" type="button">🎨 Personalizar</button>
   </header>
 
   <main>
-
-    <!-- ABA 1: INÍCIO -->
-    <section id="tab-home" class="tab-panel active" aria-label="Início">
+    <!-- INÍCIO -->
+    <section id="tab-home" class="tab-panel active">
       <div class="welcome">
         <small>UM ESPAÇO PARA DOIS</small>
-
         <h1>Bem-vindos ao HUG LOVE ❤️</h1>
-
-        <p>
-          Um lugar especial para guardar memórias,
-          compartilhar momentos e construir
-          uma história juntos.
-        </p>
-
+        <p>Um lugar especial para guardar memórias, compartilhar momentos e construir uma história juntos.</p>
         <div class="quick-actions">
-          <button type="button" class="btn-primary" data-open-tab="tab-chat">
-            💌 Abrir Chat & Gestos
-          </button>
-          <button type="button" class="btn-secondary" data-open-tab="tab-profile">
-            👑 Estilo do Perfil
-          </button>
+          <button type="button" class="btn-primary" data-open-tab="tab-chat">💌 Abrir Chat & Gestos</button>
+          <button type="button" class="btn-secondary" data-open-tab="tab-profile">👑 Estilo do Perfil</button>
         </div>
       </div>
 
       <h2 class="section-title">Nosso universo</h2>
-
-      <section class="grid">
+      <div class="grid">
         <article class="feature" data-open-tab="tab-chat">
           <div class="emoji">💌</div>
           <h3>Mensagens & Corações</h3>
           <p>Envie corações, emojis e mensagens no papo.</p>
         </article>
-
         <article class="feature" data-open-tab="tab-profile">
           <div class="emoji">👑</div>
           <h3>Coroas & Aros</h3>
           <p>Escolha coroa rosa, aro brilhante, fogo ou leão.</p>
         </article>
-
         <article class="feature" data-open-tab="tab-zodiac">
           <div class="emoji">♈</div>
           <h3>Calendário de Signos</h3>
           <p>Cada mês e período com seu signo e datas.</p>
         </article>
-
         <article class="feature" data-open-tab="tab-gps">
           <div class="emoji">📍</div>
           <h3>GPS & Localização</h3>
           <p>Veja sua localização atual com permissão do aparelho.</p>
         </article>
-
-        <article class="feature" data-open-tab="tab-profile">
-          <div class="emoji">🎨</div>
-          <h3>Personalização</h3>
-          <p>Deixe o aplicativo com a identidade de vocês.</p>
-        </article>
-
-        <article class="feature" data-open-tab="tab-gps">
-          <div class="emoji">🔐</div>
-          <h3>Conexão & Sync</h3>
-          <p>Base pronta para evoluir com contas e nuvem.</p>
-        </article>
-      </section>
+      </div>
 
       <div class="notice">
-        ✨ Dica: use a barra inferior para navegar entre as telas. Para duas contas
-        conversarem de verdade entre celulares diferentes, o próximo passo é conectar
-        um banco online (como Firebase ou Supabase), já que o GitHub Pages hospeda
-        apenas arquivos estáticos[span_0](start_span)[span_0](end_span).
+        ✨ Use a barra inferior para navegar entre as abas. Para sincronizar duas contas online entre celulares diferentes, o próximo passo é ligar um banco gratuito (Firebase ou Supabase)[span_10](start_span)[span_10](end_span).
       </div>
     </section>
 
-    <!-- ABA 2: CHAT, CORAÇÃO E EMOJIS -->
-    <section id="tab-chat" class="tab-panel" aria-label="Chat e Gestos">
+    <!-- CHAT -->
+    <section id="tab-chat" class="tab-panel">
       <div class="card-box">
         <h2>💌 Chat & Gestos</h2>
-        <p class="muted-text">Mande um coração instantâneo, escolha emojis ou escreva uma mensagem.</p>
-
+        <p class="muted-text">Mande um coração instantâneo, toque nos emojis ou envie uma mensagem.</p>
         <div class="heart-bar">
-          <button type="button" id="sendHeartBtn" class="btn-heart">
-            ❤️ Enviar Coração
-          </button>
+          <button type="button" id="sendHeartBtn" class="btn-heart">❤️ Enviar Coração</button>
           <span id="heartCounter" class="badge">0 corações enviados</span>
         </div>
-
-        <div id="emojiPicker" class="emoji-picker" aria-label="Seletor de emojis">
+        <div class="emoji-picker">
           <button type="button" class="emoji-btn" data-emoji="❤️">❤️</button>
           <button type="button" class="emoji-btn" data-emoji="🥰">🥰</button>
           <button type="button" class="emoji-btn" data-emoji="😘">😘</button>
@@ -125,64 +286,45 @@
           <button type="button" class="emoji-btn" data-emoji="🌙">🌙</button>
           <button type="button" class="emoji-btn" data-emoji="🦁">🦁</button>
         </div>
-
         <div id="chatMessages" class="chat-feed">
           <div class="msg-item">
             <strong>Hug Love</strong>
             <p>Espaço pronto para testar corações, emojis e recados! 💕</p>
           </div>
         </div>
-
         <form id="chatForm" class="chat-form">
-          <input
-            type="text"
-            id="chatInput"
-            placeholder="Digite uma mensagem ou toque nos emojis..."
-            autocomplete="off"
-          >
+          <input type="text" id="chatInput" placeholder="Digite uma mensagem..." autocomplete="off">
           <button type="submit" class="btn-primary">Enviar</button>
         </form>
       </div>
     </section>
 
-    <!-- ABA 3: CALENDÁRIO COM SIGNOS -->
-    <section id="tab-zodiac" class="tab-panel" aria-label="Calendário de Signos">
+    <!-- SIGNOS -->
+    <section id="tab-zodiac" class="tab-panel">
       <div class="card-box">
         <h2>♈ Calendário com Signos</h2>
-        <p class="muted-text">Selecione um mês para conferir o signo correspondente e suas datas.</p>
-
+        <p class="muted-text">Toque em um mês para ver o signo e as datas.</p>
         <div id="zodiacCalendar" class="zodiac-grid"></div>
-
-        <div id="zodiacDetail" class="zodiac-detail">
-          Toque em qualquer mês acima para ver os detalhes do signo.
-        </div>
+        <div id="zodiacDetail" class="zodiac-detail"></div>
       </div>
     </section>
 
-    <!-- ABA 4: GPS -->
-    <section id="tab-gps" class="tab-panel" aria-label="GPS e Localização">
+    <!-- GPS -->
+    <section id="tab-gps" class="tab-panel">
       <div class="card-box">
         <h2>📍 GPS & Localização</h2>
-        <p class="muted-text">
-          Busca a localização atual deste aparelho quando você autorizar no navegador.
-        </p>
-
-        <button type="button" id="gpsBtn" class="btn-primary">
-          📡 Atualizar minha localização
-        </button>
-
-        <div id="gpsStatus" class="info-box">
-          Aguardando você ativar a localização.
+        <p class="muted-text">Toque abaixo para buscar a localização atual deste aparelho.</p>
+        <div style="margin-top:14px;">
+          <button type="button" id="gpsBtn" class="btn-primary">📡 Atualizar minha localização</button>
         </div>
+        <div id="gpsStatus" class="info-box">Aguardando você ativar a localização.</div>
       </div>
     </section>
 
-    <!-- ABA 5: PERFIL, COROAS, AROS E PERSONALIZAÇÃO -->
-    <section id="tab-profile" class="tab-panel" aria-label="Perfil e Personalização">
+    <!-- PERFIL -->
+    <section id="tab-profile" class="tab-panel">
       <div class="card-box">
         <h2>👑 Perfil & Personalização</h2>
-        <p class="muted-text">Customize o nome, a coroa e o aro animado do perfil.</p>
-
         <div class="profile-preview">
           <div id="avatarFrame" class="avatar-frame ring-glow">
             <span id="avatarCrown" class="avatar-crown">🎀</span>
@@ -195,13 +337,7 @@
         </div>
 
         <label class="field-label" for="profileNameInput">Nome no perfil</label>
-        <input
-          type="text"
-          id="profileNameInput"
-          class="text-input"
-          placeholder="Ex: Amor & Eu"
-          maxlength="32"
-        >
+        <input type="text" id="profileNameInput" class="text-input" placeholder="Ex: Amor & Eu" maxlength="32">
 
         <span class="field-label">Coroa / Enfeite</span>
         <div class="option-row" id="crownOptions">
@@ -218,41 +354,171 @@
           <button type="button" class="chip-btn" data-ring="ring-lion" data-ring-name="Aro de Leão">🦁 Aro Leão</button>
         </div>
 
-        <button type="button" id="saveProfileBtn" class="btn-primary">
-          💾 Salvar Perfil
-        </button>
+        <button type="button" id="saveProfileBtn" class="btn-primary">💾 Salvar Perfil</button>
       </div>
     </section>
-
   </main>
 
-  <!-- BARRA INFERIOR DE NAVEGAÇÃO -->
-  <nav class="bottom-nav" aria-label="Navegação principal">
-    <button type="button" class="nav-btn active" data-tab="tab-home">
-      <span>🏠</span>
-      <small>Início</small>
-    </button>
-    <button type="button" class="nav-btn" data-tab="tab-chat">
-      <span>💌</span>
-      <small>Chat</small>
-    </button>
-    <button type="button" class="nav-btn" data-tab="tab-zodiac">
-      <span>♈</span>
-      <small>Signos</small>
-    </button>
-    <button type="button" class="nav-btn" data-tab="tab-gps">
-      <span>📍</span>
-      <small>GPS</small>
-    </button>
-    <button type="button" class="nav-btn" data-tab="tab-profile">
-      <span>👑</span>
-      <small>Perfil</small>
-    </button>
+  <nav class="bottom-nav">
+    <button type="button" class="nav-btn active" data-tab="tab-home"><span>🏠</span><small>Início</small></button>
+    <button type="button" class="nav-btn" data-tab="tab-chat"><span>💌</span><small>Chat</small></button>
+    <button type="button" class="nav-btn" data-tab="tab-zodiac"><span>♈</span><small>Signos</small></button>
+    <button type="button" class="nav-btn" data-tab="tab-gps"><span>📍</span><small>GPS</small></button>
+    <button type="button" class="nav-btn" data-tab="tab-profile"><span>👑</span><small>Perfil</small></button>
   </nav>
 
-  <footer>
-    HUG LOVE CASAL · Feito para compartilhar momentos ❤️
-  </footer>
+  <script>
+    (function () {
+      const themes = [
+        { name: "Roxo romântico", primary: "#d77bbd", secondary: "#9b75d5", accent: "#f3b6dd" },
+        { name: "Rosa elegante", primary: "#ec83a9", secondary: "#bb648d", accent: "#ffc1d8" },
+        { name: "Lavanda", primary: "#b69aee", secondary: "#866bc8", accent: "#d9c8ff" },
+        { name: "Vinho sofisticado", primary: "#d17b91", secondary: "#914b70", accent: "#f0b5c7" }
+      ];
+      let currentTheme = 0;
 
+      const monthsZodiac = [
+        { month: "Janeiro", sign: "Capricórnio / Aquário", symbol: "♑", dates: "22/12–19/01 Cap. · 20/01–18/02 Aqu." },
+        { month: "Fevereiro", sign: "Aquário / Peixes", symbol: "♒", dates: "20/01–18/02 Aqu. · 19/02–20/03 Pei." },
+        { month: "Março", sign: "Peixes / Áries", symbol: "♓", dates: "19/02–20/03 Pei. · 21/03–19/04 Ári." },
+        { month: "Abril", sign: "Áries / Touro", symbol: "♈", dates: "21/03–19/04 Ári. · 20/04–20/05 Tou." },
+        { month: "Maio", sign: "Touro / Gêmeos", symbol: "♉", dates: "20/04–20/05 Tou. · 21/05–20/06 Gêm." },
+        { month: "Junho", sign: "Gêmeos / Câncer", symbol: "♊", dates: "21/05–20/06 Gêm. · 21/06–22/07 Cân." },
+        { month: "Julho", sign: "Câncer / Leão", symbol: "♋", dates: "21/06–22/07 Cân. · 23/07–22/08 Leã." },
+        { month: "Agosto", sign: "Leão / Virgem", symbol: "♌", dates: "23/07–22/08 Leã. · 23/08–22/09 Vir." },
+        { month: "Setembro", sign: "Virgem / Libra", symbol: "♍", dates: "23/08–22/09 Vir. · 23/09–22/10 Lib." },
+        { month: "Outubro", sign: "Libra / Escorpião", symbol: "♎", dates: "23/09–22/10 Lib. · 23/10–21/11 Esc." },
+        { month: "Novembro", sign: "Escorpião / Sagitário", symbol: "♏", dates: "23/10–21/11 Esc. · 22/11–21/12 Sag." },
+        { month: "Dezembro", sign: "Sagitário / Capricórnio", symbol: "♐", dates: "22/11–21/12 Sag. · 22/12–19/01 Cap." }
+      ];
+
+      let heartCount = Number(localStorage.getItem("hug-love-hearts") || "0");
+      let profile = {
+        name: "Nosso Perfil",
+        crown: "🎀",
+        crownName: "Coroa Rosa / Fofa",
+        ring: "ring-glow",
+        ringName: "Aro Brilhante"
+      };
+      try {
+        const saved = localStorage.getItem("hug-love-profile");
+        if (saved) profile = Object.assign(profile, JSON.parse(saved));
+      } catch (e) {}
+
+      function openTab(tabId) {
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === tabId));
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+        window.scrollTo(0, 0);
+      }
+
+      document.querySelectorAll("[data-tab]").forEach(btn => btn.addEventListener("click", () => openTab(btn.dataset.tab)));
+      document.querySelectorAll("[data-open-tab]").forEach(el => el.addEventListener("click", () => openTab(el.dataset.openTab)));
+
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        currentTheme = (currentTheme + 1) % themes.length;
+        const t = themes[currentTheme];
+        document.documentElement.style.setProperty("--primary", t.primary);
+        document.documentElement.style.setProperty("--secondary", t.secondary);
+        document.documentElement.style.setProperty("--accent", t.accent);
+        document.getElementById("themeToggle").textContent = "🎨 " + t.name;
+      });
+
+      function appendMessage(author, text) {
+        const feed = document.getElementById("chatMessages");
+        const div = document.createElement("div");
+        div.className = "msg-item";
+        div.innerHTML = "<strong>" + author + "</strong><p>" + text.replace(/</g, "&lt;") + "</p>";
+        feed.appendChild(div);
+        feed.scrollTop = feed.scrollHeight;
+      }
+
+      document.getElementById("heartCounter").textContent = heartCount + " corações enviados";
+      document.getElementById("sendHeartBtn").addEventListener("click", () => {
+        heartCount++;
+        localStorage.setItem("hug-love-hearts", String(heartCount));
+        document.getElementById("heartCounter").textContent = heartCount + " corações enviados";
+        if (navigator.vibrate) navigator.vibrate([45, 30, 60]);
+        appendMessage(profile.name, "❤️ Enviou um coração especial!");
+      });
+
+      const chatInput = document.getElementById("chatInput");
+      document.querySelectorAll(".emoji-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          chatInput.value += btn.dataset.emoji;
+          chatInput.focus();
+        });
+      });
+
+      document.getElementById("chatForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const text = chatInput.value.trim();
+        if (!text) return;
+        appendMessage(profile.name, text);
+        chatInput.value = "";
+      });
+
+      const grid = document.getElementById("zodiacCalendar");
+      const detail = document.getElementById("zodiacDetail");
+      monthsZodiac.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "month-card";
+        btn.innerHTML = '<span class="z-symbol">' + item.symbol + '</span><strong>' + item.month + '</strong><small>' + item.sign + '</small>';
+        btn.addEventListener("click", () => {
+          grid.querySelectorAll(".month-card").forEach(c => c.classList.remove("active"));
+          btn.classList.add("active");
+          detail.innerHTML = "<strong>" + item.symbol + " " + item.month + " — " + item.sign + "</strong><br>Períodos: " + item.dates;
+        });
+        if (idx === 0) btn.click();
+        grid.appendChild(btn);
+      });
+
+      document.getElementById("gpsBtn").addEventListener("click", () => {
+        const st = document.getElementById("gpsStatus");
+        if (!navigator.geolocation) { st.textContent = "GPS não suportado neste navegador."; return; }
+        st.textContent = "Buscando localização...";
+        navigator.geolocation.getCurrentPosition(
+          pos => {
+            st.innerHTML = "<strong>📍 Localização encontrada!</strong><br>Lat: " + pos.coords.latitude.toFixed(5) + " | Lon: " + pos.coords.longitude.toFixed(5);
+          },
+          err => { st.textContent = "Erro ao obter GPS: " + err.message; },
+          { enableHighAccuracy: true, timeout: 10000 }
+        );
+      });
+
+      function renderProfile() {
+        const frame = document.getElementById("avatarFrame");
+        frame.className = "avatar-frame " + profile.ring;
+        const crown = document.getElementById("avatarCrown");
+        crown.textContent = profile.crown;
+        crown.style.display = profile.crown ? "block" : "none";
+        document.getElementById("avatarInitials").textContent = (profile.name || "HL").slice(0, 2).toUpperCase();
+        document.getElementById("profileDisplayName").textContent = profile.name;
+        document.getElementById("profileFrameLabel").textContent = profile.ringName + " + " + profile.crownName;
+        document.getElementById("profileNameInput").value = profile.name;
+        document.querySelectorAll("#crownOptions .chip-btn").forEach(b => b.classList.toggle("active", b.dataset.crown === profile.crown));
+        document.querySelectorAll("#ringOptions .chip-btn").forEach(b => b.classList.toggle("active", b.dataset.ring === profile.ring));
+      }
+      renderProfile();
+
+      document.querySelectorAll("#crownOptions .chip-btn").forEach(b => b.addEventListener("click", () => {
+        profile.crown = b.dataset.crown; profile.crownName = b.dataset.crownName; renderProfile();
+      }));
+      document.querySelectorAll("#ringOptions .chip-btn").forEach(b => b.addEventListener("click", () => {
+        profile.ring = b.dataset.ring; profile.ringName = b.dataset.ringName; renderProfile();
+      }));
+      document.getElementById("saveProfileBtn").addEventListener("click", () => {
+        const val = document.getElementById("profileNameInput").value.trim();
+        if (val) profile.name = val;
+        localStorage.setItem("hug-love-profile", JSON.stringify(profile));
+        renderProfile();
+        alert("Perfil salvo com sucesso!");
+      });
+
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+    })();
+  </script>
 </body>
 </html>

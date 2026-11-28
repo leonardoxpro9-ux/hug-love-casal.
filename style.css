@@ -1,7 +1,6 @@
-
 /* =====================================
    HUG LOVE CASAL — DESIGN SYSTEM
-   Versão 1.0
+   Versão 1.1
 ===================================== */
 
 :root {
@@ -32,6 +31,7 @@ html {
 
 body {
   min-height: 100vh;
+  padding-bottom: 92px;
   font-family: Inter, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
   background:
@@ -47,7 +47,7 @@ body {
 header {
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: 20;
   padding: 18px 22px;
   display: flex;
   justify-content: space-between;
@@ -78,11 +78,20 @@ header {
   letter-spacing: .7px;
 }
 
-/* MAIN */
+/* MAIN & ABAS */
 
 main {
   width: min(100% - 36px, 650px);
-  margin: 36px auto;
+  margin: 28px auto;
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+  animation: appear .35s ease both;
 }
 
 /* WELCOME */
@@ -90,14 +99,13 @@ main {
 .welcome {
   position: relative;
   overflow: hidden;
-  padding: 35px 25px;
+  padding: 32px 24px;
   border-radius: 26px;
   background:
     radial-gradient(circle at 100% 0%, #ad67ad 0%, transparent 42%),
     linear-gradient(135deg, #492852, #292044 65%, #1d1930);
   border: 1px solid rgba(241, 175, 226, .24);
   box-shadow: var(--shadow);
-  animation: appear .8s ease both;
 }
 
 .welcome::after {
@@ -120,162 +128,46 @@ main {
 h1 {
   font-size: clamp(26px, 6vw, 36px);
   line-height: 1.2;
-  margin: 18px 0 13px;
+  margin: 16px 0 12px;
   letter-spacing: -.8px;
 }
 
 .welcome p {
   color: #e5d7ec;
-  max-width: 430px;
-  line-height: 1.8;
+  max-width: 440px;
+  line-height: 1.75;
   font-size: 14px;
 }
 
-/* SECTION TITLE */
-
-.section-title {
-  margin: 32px 0 17px;
-  font-size: 20px;
-  font-weight: 700;
-}
-
-/* FEATURE GRID */
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.feature {
+.quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
   position: relative;
-  overflow: hidden;
-  background: linear-gradient(
-    145deg,
-    rgba(42, 32, 54, .98),
-    rgba(26, 22, 37, .98)
-  );
+  z-index: 1;
+}
+
+/* BOTÕES */
+
+.btn-primary,
+.btn-secondary,
+.btn-heart {
   border: 1px solid var(--border);
-  padding: 21px 17px;
-  border-radius: var(--radius);
-  min-height: 140px;
-  box-shadow: 0 7px 20px rgba(0, 0, 0, .12);
-  transition: transform .25s ease,
-              border-color .25s ease,
-              background .25s ease;
-}
-
-.feature:hover {
-  transform: translateY(-4px);
-  border-color: rgba(215, 123, 189, .55);
-  background: var(--surface-light);
-}
-
-.feature .emoji {
-  font-size: 29px;
-  margin-bottom: 12px;
-}
-
-.feature h3 {
-  font-size: 15px;
-  font-weight: 700;
-  margin-bottom: 6px;
-}
-
-.feature p {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.6;
-}
-
-/* NOTICE */
-
-.notice {
-  margin-top: 26px;
-  padding: 19px;
-  background: rgba(155, 117, 213, .10);
-  border: 1px solid rgba(155, 117, 213, .23);
-  border-radius: 18px;
-  color: #d9cbe7;
+  border-radius: 14px;
+  padding: 11px 16px;
   font-size: 13px;
-  line-height: 1.8;
+  font-weight: 700;
+  color: var(--text);
+  transition: transform .2s ease, opacity .2s ease, box-shadow .2s ease;
 }
 
-/* FOOTER */
-
-footer {
-  text-align: center;
-  padding: 32px 18px;
-  color: #91849e;
-  font-size: 12px;
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #140b1d;
+  border: none;
 }
 
-/* INTERACTIONS */
+.btn-secondary {
+  background: rgba(255, 255,
 
-button {
-  font: inherit;
-  cursor: pointer;
-}
-
-a {
-  color: var(--accent);
-  text-decoration: none;
-}
-
-:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 4px;
-}
-
-/* ANIMATIONS */
-
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(15px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* MOBILE */
-
-@media (max-width: 480px) {
-  header {
-    padding: 16px;
-  }
-
-  main {
-    width: calc(100% - 28px);
-    margin: 25px auto;
-  }
-
-  .welcome {
-    padding: 29px 21px;
-    border-radius: 23px;
-  }
-
-  .grid {
-    gap: 11px;
-  }
-
-  .feature {
-    padding: 17px 13px;
-    min-height: 135px;
-  }
-
-  .section-title {
-    font-size: 18px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
-    scroll-behavior: auto !important;
-  }
-}

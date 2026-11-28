@@ -215,3 +215,24 @@ if (document.readyState === "loading") {
 } else {
   HugLove.initialize();
 }
+
+/* REGISTRO DO SERVICE WORKER */
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker
+      .register("./sw.js")
+      .then((registration) => {
+        console.info(
+          "HUG LOVE: suporte offline registrado.",
+          registration.scope
+        );
+      })
+      .catch((error) => {
+        console.error(
+          "Falha ao registrar suporte offline:",
+          error
+        );
+      });
+  });
+}

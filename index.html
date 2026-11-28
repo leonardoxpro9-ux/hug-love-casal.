@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -11,9 +10,7 @@
   <title>HUG LOVE Casal ❤️</title>
 
   <link rel="stylesheet" href="style.css">
-
   <link rel="manifest" href="manifest.json">
-
   <script src="app.js" defer></script>
 </head>
 
@@ -34,67 +31,224 @@
 
   <main>
 
-    <section class="welcome">
-      <small>UM ESPAÇO PARA DOIS</small>
+    <!-- ABA 1: INÍCIO -->
+    <section id="tab-home" class="tab-panel active" aria-label="Início">
+      <div class="welcome">
+        <small>UM ESPAÇO PARA DOIS</small>
 
-      <h1>Bem-vindos ao HUG LOVE ❤️</h1>
+        <h1>Bem-vindos ao HUG LOVE ❤️</h1>
 
-      <p>
-        Um lugar especial para guardar memórias,
-        compartilhar momentos e construir
-        uma história juntos.
-      </p>
+        <p>
+          Um lugar especial para guardar memórias,
+          compartilhar momentos e construir
+          uma história juntos.
+        </p>
+
+        <div class="quick-actions">
+          <button type="button" class="btn-primary" data-open-tab="tab-chat">
+            💌 Abrir Chat & Gestos
+          </button>
+          <button type="button" class="btn-secondary" data-open-tab="tab-profile">
+            👑 Estilo do Perfil
+          </button>
+        </div>
+      </div>
+
+      <h2 class="section-title">Nosso universo</h2>
+
+      <section class="grid">
+        <article class="feature" data-open-tab="tab-chat">
+          <div class="emoji">💌</div>
+          <h3>Mensagens & Corações</h3>
+          <p>Envie corações, emojis e mensagens no papo.</p>
+        </article>
+
+        <article class="feature" data-open-tab="tab-profile">
+          <div class="emoji">👑</div>
+          <h3>Coroas & Aros</h3>
+          <p>Escolha coroa rosa, aro brilhante, fogo ou leão.</p>
+        </article>
+
+        <article class="feature" data-open-tab="tab-zodiac">
+          <div class="emoji">♈</div>
+          <h3>Calendário de Signos</h3>
+          <p>Cada mês e período com seu signo e datas.</p>
+        </article>
+
+        <article class="feature" data-open-tab="tab-gps">
+          <div class="emoji">📍</div>
+          <h3>GPS & Localização</h3>
+          <p>Veja sua localização atual com permissão do aparelho.</p>
+        </article>
+
+        <article class="feature" data-open-tab="tab-profile">
+          <div class="emoji">🎨</div>
+          <h3>Personalização</h3>
+          <p>Deixe o aplicativo com a identidade de vocês.</p>
+        </article>
+
+        <article class="feature" data-open-tab="tab-gps">
+          <div class="emoji">🔐</div>
+          <h3>Conexão & Sync</h3>
+          <p>Base pronta para evoluir com contas e nuvem.</p>
+        </article>
+      </section>
+
+      <div class="notice">
+        ✨ Dica: use a barra inferior para navegar entre as telas. Para duas contas
+        conversarem de verdade entre celulares diferentes, o próximo passo é conectar
+        um banco online (como Firebase ou Supabase), já que o GitHub Pages hospeda
+        apenas arquivos estáticos[span_0](start_span)[span_0](end_span).
+      </div>
     </section>
 
-    <h2 class="section-title">Nosso universo</h2>
+    <!-- ABA 2: CHAT, CORAÇÃO E EMOJIS -->
+    <section id="tab-chat" class="tab-panel" aria-label="Chat e Gestos">
+      <div class="card-box">
+        <h2>💌 Chat & Gestos</h2>
+        <p class="muted-text">Mande um coração instantâneo, escolha emojis ou escreva uma mensagem.</p>
 
-    <section class="grid">
+        <div class="heart-bar">
+          <button type="button" id="sendHeartBtn" class="btn-heart">
+            ❤️ Enviar Coração
+          </button>
+          <span id="heartCounter" class="badge">0 corações enviados</span>
+        </div>
 
-      <article class="feature">
-        <div class="emoji">💌</div>
-        <h3>Mensagens</h3>
-        <p>Um espaço para compartilhar palavras.</p>
-      </article>
+        <div id="emojiPicker" class="emoji-picker" aria-label="Seletor de emojis">
+          <button type="button" class="emoji-btn" data-emoji="❤️">❤️</button>
+          <button type="button" class="emoji-btn" data-emoji="🥰">🥰</button>
+          <button type="button" class="emoji-btn" data-emoji="😘">😘</button>
+          <button type="button" class="emoji-btn" data-emoji="🔥">🔥</button>
+          <button type="button" class="emoji-btn" data-emoji="👑">👑</button>
+          <button type="button" class="emoji-btn" data-emoji="✨">✨</button>
+          <button type="button" class="emoji-btn" data-emoji="🌙">🌙</button>
+          <button type="button" class="emoji-btn" data-emoji="🦁">🦁</button>
+        </div>
 
-      <article class="feature">
-        <div class="emoji">📸</div>
-        <h3>Nossas memórias</h3>
-        <p>Fotos e momentos especiais.</p>
-      </article>
+        <div id="chatMessages" class="chat-feed">
+          <div class="msg-item">
+            <strong>Hug Love</strong>
+            <p>Espaço pronto para testar corações, emojis e recados! 💕</p>
+          </div>
+        </div>
 
-      <article class="feature">
-        <div class="emoji">📅</div>
-        <h3>Calendário</h3>
-        <p>Datas importantes e acontecimentos.</p>
-      </article>
-
-      <article class="feature">
-        <div class="emoji">🎁</div>
-        <h3>Surpresas</h3>
-        <p>Ideias e experiências especiais.</p>
-      </article>
-
-      <article class="feature">
-        <div class="emoji">🎨</div>
-        <h3>Personalização</h3>
-        <p>Deixe o aplicativo com sua identidade.</p>
-      </article>
-
-      <article class="feature">
-        <div class="emoji">🔐</div>
-        <h3>Privacidade</h3>
-        <p>Um espaço com acesso protegido.</p>
-      </article>
-
+        <form id="chatForm" class="chat-form">
+          <input
+            type="text"
+            id="chatInput"
+            placeholder="Digite uma mensagem ou toque nos emojis..."
+            autocomplete="off"
+          >
+          <button type="submit" class="btn-primary">Enviar</button>
+        </form>
+      </div>
     </section>
 
-    <div class="notice">
-      ✨ O HUG LOVE está em desenvolvimento.
-      Estamos preparando contas individuais,
-      conexão entre parceiros e sincronização online.
-    </div>
+    <!-- ABA 3: CALENDÁRIO COM SIGNOS -->
+    <section id="tab-zodiac" class="tab-panel" aria-label="Calendário de Signos">
+      <div class="card-box">
+        <h2>♈ Calendário com Signos</h2>
+        <p class="muted-text">Selecione um mês para conferir o signo correspondente e suas datas.</p>
+
+        <div id="zodiacCalendar" class="zodiac-grid"></div>
+
+        <div id="zodiacDetail" class="zodiac-detail">
+          Toque em qualquer mês acima para ver os detalhes do signo.
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 4: GPS -->
+    <section id="tab-gps" class="tab-panel" aria-label="GPS e Localização">
+      <div class="card-box">
+        <h2>📍 GPS & Localização</h2>
+        <p class="muted-text">
+          Busca a localização atual deste aparelho quando você autorizar no navegador.
+        </p>
+
+        <button type="button" id="gpsBtn" class="btn-primary">
+          📡 Atualizar minha localização
+        </button>
+
+        <div id="gpsStatus" class="info-box">
+          Aguardando você ativar a localização.
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 5: PERFIL, COROAS, AROS E PERSONALIZAÇÃO -->
+    <section id="tab-profile" class="tab-panel" aria-label="Perfil e Personalização">
+      <div class="card-box">
+        <h2>👑 Perfil & Personalização</h2>
+        <p class="muted-text">Customize o nome, a coroa e o aro animado do perfil.</p>
+
+        <div class="profile-preview">
+          <div id="avatarFrame" class="avatar-frame ring-glow">
+            <span id="avatarCrown" class="avatar-crown">🎀</span>
+            <span id="avatarInitials" class="avatar-initials">HL</span>
+          </div>
+          <div>
+            <strong id="profileDisplayName">Nosso Perfil</strong>
+            <p id="profileFrameLabel" class="muted-text">Aro Brilhante + Coroa Rosa</p>
+          </div>
+        </div>
+
+        <label class="field-label" for="profileNameInput">Nome no perfil</label>
+        <input
+          type="text"
+          id="profileNameInput"
+          class="text-input"
+          placeholder="Ex: Amor & Eu"
+          maxlength="32"
+        >
+
+        <span class="field-label">Coroa / Enfeite</span>
+        <div class="option-row" id="crownOptions">
+          <button type="button" class="chip-btn active" data-crown="🎀" data-crown-name="Coroa Rosa / Fofa">🎀 Rosa / Fofa</button>
+          <button type="button" class="chip-btn" data-crown="👑" data-crown-name="Coroa Real">👑 Coroa Real</button>
+          <button type="button" class="chip-btn" data-crown="✨" data-crown-name="Brilho Mágico">✨ Brilho</button>
+          <button type="button" class="chip-btn" data-crown="" data-crown-name="Sem coroa">Sem coroa</button>
+        </div>
+
+        <span class="field-label">Aro do Perfil</span>
+        <div class="option-row" id="ringOptions">
+          <button type="button" class="chip-btn active" data-ring="ring-glow" data-ring-name="Aro Brilhante">✨ Aro Brilhante</button>
+          <button type="button" class="chip-btn" data-ring="ring-fire" data-ring-name="Aro Girando Fogo">🔥 Aro Fogo</button>
+          <button type="button" class="chip-btn" data-ring="ring-lion" data-ring-name="Aro de Leão">🦁 Aro Leão</button>
+        </div>
+
+        <button type="button" id="saveProfileBtn" class="btn-primary">
+          💾 Salvar Perfil
+        </button>
+      </div>
+    </section>
 
   </main>
+
+  <!-- BARRA INFERIOR DE NAVEGAÇÃO -->
+  <nav class="bottom-nav" aria-label="Navegação principal">
+    <button type="button" class="nav-btn active" data-tab="tab-home">
+      <span>🏠</span>
+      <small>Início</small>
+    </button>
+    <button type="button" class="nav-btn" data-tab="tab-chat">
+      <span>💌</span>
+      <small>Chat</small>
+    </button>
+    <button type="button" class="nav-btn" data-tab="tab-zodiac">
+      <span>♈</span>
+      <small>Signos</small>
+    </button>
+    <button type="button" class="nav-btn" data-tab="tab-gps">
+      <span>📍</span>
+      <small>GPS</small>
+    </button>
+    <button type="button" class="nav-btn" data-tab="tab-profile">
+      <span>👑</span>
+      <small>Perfil</small>
+    </button>
+  </nav>
 
   <footer>
     HUG LOVE CASAL · Feito para compartilhar momentos ❤️
